@@ -25,8 +25,9 @@ outputs:
     requirements:
       host:
         - python ${{ python_min }}.*
-        - poetry-core >=1.2.0
         - pip
+        - uv-build >=0.10.9,<0.11.0
+        - poetry-core >=1.2.0
       run:
         - python >=${{ python_min }},<4.0.0
         - asgiref >=3.4
@@ -37,9 +38,10 @@ outputs:
         - python-multipart >=0.0.15
         - pyyaml >=5.1
         - requests >=2.27
+        - referencing >=0.12.0
         - starlette >=0.35
-        - typing_extensions >=4.6.1
         - werkzeug >=2.2.1
+        - typing_extensions >=4.6.1
     tests:
       - python:
           imports:
@@ -47,7 +49,9 @@ outputs:
             - connexion.apps
             - connexion.decorators
           pip_check: true
-          python_version: ${{ python_min }}
+          python_version:
+            - ${{ python_min }}
+            - "*"
       - requirements:
           run:
             - pip
@@ -65,17 +69,16 @@ outputs:
         - python >=${{ python_min }}
         - ${{ pin_subpackage(name, upper_bound='x.x.x.x.x.x') }}
         - a2wsgi >=1.7
-        - flask >=2.2
-        # replace with flask-with-async as soon as available
-        # flask[async] extra
-        - asgiref >=3.2
+        - flask-with-async >=2.2
     tests:
       - python:
           imports:
             - connexion
             - connexion.apps.flask
           pip_check: true
-          python_version: ${{ python_min }}
+          python_version:
+            - ${{ python_min }}
+            - "*"
   - package:
       name: ${{ name }}-with-swagger-ui
     build:
@@ -93,7 +96,9 @@ outputs:
             - connexion
             - swagger_ui_bundle
           pip_check: true
-          python_version: ${{ python_min }}
+          python_version:
+            - ${{ python_min }}
+            - "*"
   - package:
       name: ${{ name }}-with-uvicorn
     build:
@@ -111,7 +116,9 @@ outputs:
             - connexion
             - uvicorn
           pip_check: true
-          python_version: ${{ python_min }}
+          python_version:
+            - ${{ python_min }}
+            - "*"
   - package:
       name: ${{ name }}-with-mock
     build:
@@ -129,7 +136,9 @@ outputs:
             - connexion
             - jsf
           pip_check: true
-          python_version: ${{ python_min }}
+          python_version:
+            - ${{ python_min }}
+            - "*"
 
 about:
   summary: Connexion - API first applications with OpenAPI/Swagger
