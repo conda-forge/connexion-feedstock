@@ -1,13 +1,13 @@
 {% set name = "connexion" %}
-{% set version = "3.3.0" %}
+{% set version = "3.4.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/connexion-{{ version }}.tar.gz
-  sha256: 63e4b32c170c297f245b63e26a78e299d4df86f8f6f37ef1f70db62efaba77cf
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/connexion-{{ version }}.tar.gz
+  sha256: 05748e3cc76cd012b7b04fb5635cfcbd3bb7162445e77b66588edd4477ae3e40
 
 build:
   number: 0
